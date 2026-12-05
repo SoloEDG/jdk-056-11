@@ -5,7 +5,12 @@ import { shapePoints } from "../../formations";
 export function checkPlan(plan: ShowPlan, minimum: number) {
   const conflicts: Conflict[] = [];
   plan.formations.forEach((formation, index) => {
-    const points = shapePoints(formation, plan.count);
+    const canonical = shapePoints(formation, plan.count);
+    // 停留阶段按实际身份映射取点
+    const points =
+      index === 0
+        ? canonical
+        : canonical.map((_, drone) => canonical[plan.assignments[index - 1][drone]]);
     const time = index === 0 ? 0 : plan.legs[index - 1].end;
     for (let i = 0; i < points.length; i++) {
       for (let j = i + 1; j < points.length; j++) {

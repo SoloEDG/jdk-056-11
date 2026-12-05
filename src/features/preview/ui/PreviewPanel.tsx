@@ -6,12 +6,14 @@ export function PreviewPanel({
   setTop,
   trails,
   setTrails,
+  dirty,
 }: {
   plan: ShowPlan;
   top: boolean;
   setTop: (value: boolean) => void;
   trails: boolean;
   setTrails: (value: boolean) => void;
+  dirty?: boolean;
 }) {
   return (
     <div className="preview-toolbar">
@@ -31,6 +33,7 @@ export function PreviewPanel({
         />
         显示路径
       </label>
+      {dirty && <span className="warning mono draft-tag">候选预览 · 尚未确认</span>}
       <button onClick={() => downloadPlan(plan)}>下载编排</button>
     </div>
   );

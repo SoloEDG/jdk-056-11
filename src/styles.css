@@ -552,6 +552,126 @@ meter {
   max-height: 325px;
   overflow: auto;
 }
+.assign-panel h3 {
+  font-size: 12px;
+  margin: 18px 0 6px;
+  color: var(--text);
+}
+.assign-panel .hint {
+  margin: 0 0 8px;
+}
+.candidate-list {
+  display: grid;
+  gap: 8px;
+}
+.candidate-card {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 9px 10px;
+}
+.candidate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.candidate-head strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge {
+  font-size: 10px;
+  color: #171e36;
+  background: #a1e2c5;
+  border-radius: 999px;
+  padding: 2px 7px;
+}
+.muted {
+  color: var(--muted);
+}
+.conflict-box {
+  border: 1px solid #7a4a3f;
+  background: #3a222b;
+  border-radius: 6px;
+  padding: 9px 10px;
+  margin: 10px 0;
+}
+.conflict-box strong {
+  font-size: 12px;
+  color: #ffb9a5;
+}
+.conflict-box p {
+  margin: 4px 0 0;
+  font-size: 11px;
+}
+.pin-grid {
+  display: grid;
+  gap: 8px;
+}
+.pin-column > span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.pin-buttons {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  margin-top: 5px;
+}
+.pin-buttons .pin {
+  min-height: 24px;
+  padding: 0;
+  font-size: 9px;
+  border-radius: 4px;
+}
+.pin-buttons .pin.pinned {
+  border-color: #ffd166;
+  background: #4a3a17;
+  color: #ffd166;
+}
+.range-table {
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.range-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.range-table th,
+.range-table td {
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.range-table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  color: var(--muted);
+  font-weight: 500;
+}
+.range-table td input {
+  margin-top: 0;
+  padding: 4px 6px;
+  font-size: 11px;
+}
+.range-table tr.row-breach {
+  background: #3a222b;
+}
+.conflict-box.geometry {
+  border-color: #8a6d2f;
+  background: #332b17;
+}
+.conflict-box.geometry strong {
+  color: #ffd166;
+}
+.draft-tag {
+  font-size: 11px;
+}
 .conflicts button {
   width: 100%;
   display: flex;

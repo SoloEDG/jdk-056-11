@@ -32,7 +32,7 @@ export function PathPanel({
           onChange={(event) => update(lift, +event.target.value)}
         />
       </label>
-      <p>编号对应同一架飞机，曲线与抵达时间随图形重算。</p>
+      <p>曲线与抵达时间随图形与整场身份分配重算；钉住的飞机始终保持其指定灯点。</p>
     </section>
   );
 }

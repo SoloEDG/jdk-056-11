@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { ShowPlan } from "../../../shared/document";
+import type { Pins, ShowPlan } from "../../../shared/document";
 import { bezier } from "../../paths";
 import { positionsAt } from "../model/positions";
 import { project } from "../lib/projection";
@@ -8,12 +8,17 @@ export function ShowCanvas({
   time,
   top,
   trails,
+  pins,
 }: {
   plan: ShowPlan;
   time: number;
   top: boolean;
   trails: boolean;
+  pins?: Pins;
 }) {
+  const pinnedDrones = new Set(
+    Object.values(pins ?? {}).flatMap((group) => Object.keys(group).map(Number)),
+  );
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current!;
@@ -60,7 +65,14 @@ export function ShowCanvas({
       context.beginPath();
       context.arc(point.x, point.y, 2.7, 0, Math.PI * 2);
       context.fill();
+      if (pinnedDrones.has(drone)) {
+        context.strokeStyle = "#ffd166";
+        context.lineWidth = 1.6;
+        context.beginPath();
+        context.arc(point.x, point.y, 6.5, 0, Math.PI * 2);
+        context.stroke();
+      }
     });
-  }, [plan, time, top, trails]);
+  }, [plan, time, top, trails, pinnedDrones]);
   return <canvas ref={ref} aria-label="无人机演出预览" />;
 }

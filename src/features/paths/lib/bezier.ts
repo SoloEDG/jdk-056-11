@@ -17,3 +17,17 @@ export function bezierSpeed(path: FlightPath, t: number) {
       t ** 2 * (d[key] - c[key]));
   return Math.hypot(axis("x"), axis("y"), axis("z"));
 }
+export function bezierLength(path: FlightPath, samples = 48): number {
+  let total = 0;
+  let previous = bezier(path, 0);
+  for (let sample = 1; sample <= samples; sample++) {
+    const current = bezier(path, sample / samples);
+    total += Math.hypot(
+      current.x - previous.x,
+      current.y - previous.y,
+      current.z - previous.z,
+    );
+    previous = current;
+  }
+  return total;
+}

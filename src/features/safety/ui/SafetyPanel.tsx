@@ -29,9 +29,9 @@ export function SafetyPanel({
         <input
           aria-label="最小间距"
           type="range"
-          min="1"
+          min=".4"
           max="6"
-          step=".2"
+          step=".1"
           value={minimum}
           onChange={(event) => limits(+event.target.value, maxSpeed)}
         />
